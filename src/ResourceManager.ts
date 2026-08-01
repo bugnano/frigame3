@@ -116,14 +116,6 @@ export class ResourceManager {
     const len_preload_list = this._preloadList.length;
     const loadCallback = this.loadCallback;
 
-    if (loadCallback !== null) {
-      if (len_preload_list !== 0) {
-        loadCallback(completed / len_preload_list);
-      } else {
-        loadCallback(1);
-      }
-    }
-
     if (completed === len_preload_list) {
       this._complete = true;
 
@@ -144,7 +136,10 @@ export class ResourceManager {
       this._resolveCallback = null;
       this._rejectCallback = null;
 
+      loadCallback?.(1);
       resolve_callback?.();
+    } else if (len_preload_list !== 0) {
+      loadCallback?.(completed / len_preload_list);
     }
   };
 }
