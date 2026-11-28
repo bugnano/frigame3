@@ -9,10 +9,44 @@
     "prepare": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bugnano/frigame3.git"
+  },
+  "keywords": [
+    "2d",
+    "canvas",
+    "game",
+    "gamedev",
+    "animation",
+    "sprite",
+    "sound",
+    "sfx",
+    "music",
+    "mixer",
+    "keyboard",
+    "gamepad",
+    "vector",
+    "math",
+    "vec2",
+    "vec2d",
+    "isometric",
+    "tile",
+    "tilemap",
+    "map",
+    "easing",
+    "tween",
+    "shake",
+    "shaker"
+  ],
   "author": "Franco Bugnano",
   "license": "MPL-2.0",
+  "bugs": {
+    "url": "https://github.com/bugnano/frigame3/issues"
+  },
+  "homepage": "https://frigame.org/",
   "devDependencies": {
-    "@biomejs/biome": "2.5.0",
+    "@biomejs/biome": "2.6.9",
     "typescript": "^7.0.2"
   }
 }

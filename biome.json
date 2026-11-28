@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -39,7 +39,8 @@
         "noFloatingPromises": "error",
         "noMisusedPromises": "error",
         "useExplicitReturnType": "error",
-        "useExhaustiveSwitchCases": "error"
+        "useExhaustiveSwitchCases": "error",
+        "useStrictBooleanExpressions": "error"
       },
       "style": {
         "noNamespace": "error",

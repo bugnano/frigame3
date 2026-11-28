@@ -44,7 +44,7 @@
     // Customizations
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    "erasableSyntaxOnly": true,
+    "erasableSyntaxOnly": true
     // "isolatedDeclarations": true,
   },
   "include": ["src/**/*"]
