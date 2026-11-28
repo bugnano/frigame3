@@ -1,9 +1,13 @@
 {
   "name": "frigame3",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "A blazingly fast 2D game development library",
   "type": "module",
   "main": "index.js",
+  "files": [
+    "dist",
+    "frigame.css"
+  ],
   "scripts": {
     "build": "biome format --write src && tsc && biome check src",
     "prepare": "tsc",
@@ -11,7 +15,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/bugnano/frigame3.git"
+    "url": "git+https://github.com/bugnano/frigame3.git"
   },
   "keywords": [
     "2d",
