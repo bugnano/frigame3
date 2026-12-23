@@ -49,17 +49,14 @@ export class GamepadTracker extends EventTarget {
       } else {
         if (
           typeof console !== "undefined" &&
-          options?.suppressWarning === false
+          options?.suppressWarning !== true
         ) {
           console.warn("playground has been garbage collected");
           console.trace();
         }
       }
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("Callback already registered");
         console.trace();
       }
@@ -74,10 +71,7 @@ export class GamepadTracker extends EventTarget {
     if (playground !== undefined) {
       playground.removeCallback(this._callbackId, options);
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("playground has been garbage collected");
         console.trace();
       }

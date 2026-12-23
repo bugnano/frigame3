@@ -122,17 +122,14 @@ export class Shaker extends EventTarget {
       } else {
         if (
           typeof console !== "undefined" &&
-          options?.suppressWarning === false
+          options?.suppressWarning !== true
         ) {
           console.warn("playground has been garbage collected");
           console.trace();
         }
       }
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("Callback already registered");
         console.trace();
       }
@@ -147,10 +144,7 @@ export class Shaker extends EventTarget {
     if (playground !== undefined) {
       playground.removeCallback(this._callbackId, options);
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("playground has been garbage collected");
         console.trace();
       }
@@ -224,10 +218,7 @@ export class Shaker extends EventTarget {
 
       return shakeId;
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("playground has been garbage collected");
         console.trace();
       }
@@ -241,10 +232,7 @@ export class Shaker extends EventTarget {
     options?: { suppressWarning?: boolean },
   ): this {
     if (shakeId === null) {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("shakeId is null");
         console.trace();
       }
@@ -262,10 +250,7 @@ export class Shaker extends EventTarget {
 
       this._shake_queue.delete(shakeId);
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("No shakes removed");
         console.trace();
       }

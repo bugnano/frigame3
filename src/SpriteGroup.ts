@@ -80,10 +80,7 @@ export class SpriteGroup extends BaseSprite {
 
       this._checkUpdate();
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("child already has a parent");
         console.trace();
       }
@@ -103,10 +100,7 @@ export class SpriteGroup extends BaseSprite {
 
       this._checkUpdate();
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("child already has a parent");
         console.trace();
       }
@@ -120,10 +114,7 @@ export class SpriteGroup extends BaseSprite {
     options?: { suppressWarning?: boolean },
   ): this {
     if (child === null) {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("child is null");
         console.trace();
       }
@@ -147,10 +138,7 @@ export class SpriteGroup extends BaseSprite {
 
       this._checkUpdate();
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("No children removed");
         console.trace();
       }

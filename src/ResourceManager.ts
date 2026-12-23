@@ -45,10 +45,7 @@ export class ResourceManager {
     options?: { suppressWarning?: boolean },
   ): void {
     if (resource === null) {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("resource is null");
         console.trace();
       }
@@ -59,10 +56,7 @@ export class ResourceManager {
     if (index >= 0) {
       this._preloadList.splice(index, 1);
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("No resources removed");
         console.trace();
       }

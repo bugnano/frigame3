@@ -101,17 +101,14 @@ export class Tweener extends EventTarget {
       } else {
         if (
           typeof console !== "undefined" &&
-          options?.suppressWarning === false
+          options?.suppressWarning !== true
         ) {
           console.warn("playground has been garbage collected");
           console.trace();
         }
       }
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("Callback already registered");
         console.trace();
       }
@@ -126,10 +123,7 @@ export class Tweener extends EventTarget {
     if (playground !== undefined) {
       playground.removeCallback(this._callbackId, options);
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("playground has been garbage collected");
         console.trace();
       }
@@ -201,10 +195,7 @@ export class Tweener extends EventTarget {
 
       return tweenId;
     } else {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("playground has been garbage collected");
         console.trace();
       }
@@ -218,10 +209,7 @@ export class Tweener extends EventTarget {
     options?: { suppressWarning?: boolean },
   ): this {
     if (tweenId === null) {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("tweenId is null");
         console.trace();
       }
@@ -233,7 +221,7 @@ export class Tweener extends EventTarget {
     if (
       !deleted &&
       typeof console !== "undefined" &&
-      options?.suppressWarning === false
+      options?.suppressWarning !== true
     ) {
       console.warn("No tweens removed");
       console.trace();

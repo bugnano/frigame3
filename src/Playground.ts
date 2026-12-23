@@ -95,10 +95,7 @@ export class Playground extends EventTarget {
     options?: { suppressWarning?: boolean },
   ): this {
     if (callbackId === null) {
-      if (
-        typeof console !== "undefined" &&
-        options?.suppressWarning === false
-      ) {
+      if (typeof console !== "undefined" && options?.suppressWarning !== true) {
         console.warn("callbackId is null");
         console.trace();
       }
@@ -110,7 +107,7 @@ export class Playground extends EventTarget {
     if (
       !deleted &&
       typeof console !== "undefined" &&
-      options?.suppressWarning === false
+      options?.suppressWarning !== true
     ) {
       console.warn("No callbacks removed");
       console.trace();
