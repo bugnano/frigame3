@@ -98,7 +98,7 @@ export class Animation implements Resource, AnimationOptions, FrameOptions {
   }
 
   get radius(): number {
-    return Math.max(this.frameWidth, this.frameHeight) / 2;
+    return this.frameWidth / 2;
   }
 
   constructor(
