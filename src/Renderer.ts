@@ -12,7 +12,7 @@ export interface Renderer {
   initPlayground(
     playground: Playground,
     options?: Partial<PlaygroundOptions>,
-  ): [number, number];
+  ): [width: number, height: number];
   drawPlaygroundBeforeChildren(playground: Playground, interp: number): void;
   drawPlaygroundAfterChildren(playground: Playground, interp: number): void;
   initGroup(group: SpriteGroup): void;

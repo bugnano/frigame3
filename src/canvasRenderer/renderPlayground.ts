@@ -21,7 +21,7 @@ export const playgroundMap: WeakMap<Playground, PlaygroundObj> = new WeakMap<
 export function initPlayground(
   playground: Playground,
   options?: Partial<PlaygroundOptions>,
-): [number, number] {
+): [width: number, height: number] {
   const dom = options?.dom;
 
   const parentDOM = ((): HTMLElement => {
@@ -41,9 +41,9 @@ export function initPlayground(
   })();
 
   const [ctx, width, height] = ((): [
-    CanvasRenderingContext2D,
-    number,
-    number,
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
   ] => {
     if (parentDOM instanceof HTMLCanvasElement) {
       const ctx = parentDOM.getContext("2d");

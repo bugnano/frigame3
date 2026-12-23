@@ -8,7 +8,7 @@ export const dummyRenderer: Renderer = {
   initPlayground(
     _playground: Playground,
     _options?: Partial<PlaygroundOptions>,
-  ): [number, number] {
+  ): [width: number, height: number] {
     return [0, 0];
   },
 
