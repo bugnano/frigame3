@@ -78,15 +78,21 @@ export class Gradient {
     const [r, g, b, a] = ((): ColorArr => {
       if (startColor !== undefined) {
         if (Array.isArray(startColor)) {
+          const a = startColor[3];
           return [
             startColor[0] || 0,
             startColor[1] || 0,
             startColor[2] || 0,
-            startColor[3] || 1,
+            typeof a === "number" && !Number.isNaN(a) ? a : 1,
           ];
         } else {
           const { r, g, b, a } = startColor;
-          return [r || 0, g || 0, b || 0, a || 1];
+          return [
+            r || 0,
+            g || 0,
+            b || 0,
+            typeof a === "number" && !Number.isNaN(a) ? a : 1,
+          ];
         }
       } else {
         return [0, 0, 0, 1];
@@ -98,15 +104,21 @@ export class Gradient {
     if (endColor !== undefined) {
       const [r, g, b, a] = ((): ColorArr => {
         if (Array.isArray(endColor)) {
+          const a = endColor[3];
           return [
             endColor[0] || 0,
             endColor[1] || 0,
             endColor[2] || 0,
-            endColor[3] || 1,
+            typeof a === "number" && !Number.isNaN(a) ? a : 1,
           ];
         } else {
           const { r, g, b, a } = endColor;
-          return [r || 0, g || 0, b || 0, a || 1];
+          return [
+            r || 0,
+            g || 0,
+            b || 0,
+            typeof a === "number" && !Number.isNaN(a) ? a : 1,
+          ];
         }
       })();
 
