@@ -170,7 +170,7 @@ export class Shaker extends EventTarget {
     const playground = this._playground.deref();
 
     if (playground !== undefined) {
-      const duration = options?.duration || 1;
+      const duration = options?.duration || 0;
       const frequency = options?.frequency || 60;
       const decay = options?.decay ?? linear;
 
